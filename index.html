@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artistic Cartoonifier | Transform Photos to Cartoons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-container">
+                <img src="/static/images/logo.png" alt="Cartoonify Logo" class="logo">
+                <h1>Artistic <span>Cartoonifier</span></h1>
+            </div>
+            <p class="tagline">Transform your photos into stunning cartoon artwork</p>
+        </header>
+
+        <main class="app-main">
+            <div class="upload-section">
+                <div class="upload-box" id="drop-zone">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h3>Drag & Drop your image here</h3>
+                    <p>or</p>
+                    <label for="image-upload" class="btn-upload">Browse Files</label>
+                    <input type="file" id="image-upload" accept="image/*">
+                    <p class="file-info" id="file-info">No file selected</p>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="control-group">
+                    <label for="edge-range">Edge Intensity</label>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="15" value="5" class="slider" id="edge-range">
+                        <span class="slider-value" id="edge-value">5</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="color-range">Color Levels</label>
+                    <div class="slider-container">
+                        <input type="range" min="2" max="20" value="8" class="slider" id="color-range">
+                        <span class="slider-value" id="color-value">8</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="blur-range">Smoothness</label>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="10" value="5" class="slider" id="blur-range">
+                        <span class="slider-value" id="blur-value">5</span>
+                    </div>
+                </div>
+
+                <button id="process-btn" class="btn-process" disabled>
+                    <span id="btn-text">Cartoonify Now</span>
+                    <div id="btn-spinner" class="spinner"></div>
+                </button>
+            </div>
+
+            <div class="results-section">
+                <div class="image-container">
+                    <div class="image-box">
+                        <h3>Original Image</h3>
+                        <div class="image-wrapper">
+                            <img id="original-img" src="/static/images/placeholder.jpg" alt="Original Image">
+                        </div>
+                    </div>
+                    <div class="image-box">
+                        <h3>Cartoon Result</h3>
+                        <div class="image-wrapper">
+                            <img id="cartoon-img" src="/static/images/placeholder.jpg" alt="Cartoon Result">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a id="download-btn" class="btn-download" download>
+                        <i class="fas fa-download"></i> Download Cartoon
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>© 2023 Artistic Cartoonifier | Created with <i class="fas fa-heart"></i> using Python & Flask</p>
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
